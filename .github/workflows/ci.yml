@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell-quality:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        uses: PowerShell/PowerShell@v1
+        with:
+          pwsh-version: '7.6'
+
+      - name: Install development tools
+        shell: pwsh
+        run: |
+          Install-Module Pester -Scope CurrentUser -Force
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+
+      - name: Validate module manifests
+        shell: pwsh
+        run: |
+          Get-ChildItem ./src -Filter *.psd1 -Recurse | ForEach-Object {
+            Test-ModuleManifest -Path $_.FullName -ErrorAction Stop | Out-Null
+          }
+
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path ./src -Recurse -Severity Error,Warning
+          $results | Format-Table -AutoSize
+          if ($results) { throw 'PSScriptAnalyzer reported issues.' }
+
+      - name: Pester
+        shell: pwsh
+        run: |
+          Invoke-Pester ./tests -CI -Output Detailed

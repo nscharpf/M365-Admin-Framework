@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "name": "Microsoft Graph PowerShell SDK",
+      "url": "https://github.com/microsoftgraph/msgraph-sdk-powershell",
+      "integration": "PowerShell Gallery dependency",
+      "policy": "Use only required Graph submodules; pin tested versions."
+    },
+    {
+      "name": "PnP PowerShell",
+      "url": "https://github.com/pnp/powershell",
+      "integration": "Workload adapter dependency",
+      "policy": "Use for supported SharePoint scenarios; review authentication requirements."
+    },
+    {
+      "name": "PnP Script Samples",
+      "url": "https://github.com/pnp/script-samples",
+      "integration": "Reviewed source library",
+      "policy": "Do not bulk-copy. Review license, provenance, API version, permissions, and tests."
+    },
+    {
+      "name": "IntuneManagement",
+      "url": "https://github.com/Micke-K/IntuneManagement",
+      "integration": "Separate operational tool / reference",
+      "policy": "Do not make it a core runtime dependency."
+    },
+    {
+      "name": "Maester",
+      "url": "https://github.com/maester365/maester",
+      "integration": "Separate security test framework",
+      "policy": "Integrate reports and CI deliberately; keep its runtime/dependencies isolated."
+    },
+    {
+      "name": "Microsoft365DSC",
+      "url": "https://github.com/Microsoft/Microsoft365DSC",
+      "integration": "Separate configuration-as-code tool",
+      "policy": "Validate its runtime requirements independently."
+    },
+    {
+      "name": "CLI for Microsoft 365",
+      "url": "https://github.com/pnp/cli-microsoft365",
+      "integration": "Optional separate CLI",
+      "policy": "Use only where it provides value beyond PowerShell modules."
+    },
+    {
+      "name": "Pester",
+      "url": "https://github.com/pester/Pester",
+      "integration": "Development dependency",
+      "policy": "Pin tested version in dependency lock."
+    },
+    {
+      "name": "PSScriptAnalyzer",
+      "url": "https://github.com/PowerShell/PSScriptAnalyzer",
+      "integration": "Development dependency",
+      "policy": "Pin tested version in dependency lock."
+    }
+  ]
+}

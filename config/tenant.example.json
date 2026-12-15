@@ -1,0 +1,12 @@
+{
+  "TenantId": "00000000-0000-0000-0000-000000000000",
+  "TenantName": "example",
+  "Environment": "Development",
+  "GraphEnvironment": "Global",
+  "DefaultAuthentication": "Interactive",
+  "Logging": {
+    "Enabled": true,
+    "Level": "Information",
+    "Path": "./logs"
+  }
+}

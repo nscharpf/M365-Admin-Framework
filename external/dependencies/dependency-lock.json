@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "generated": null,
+  "status": "UNRESOLVED",
+  "modules": [],
+  "note": "Run scripts/Install/Resolve-Dependencies.ps1 to resolve stable versions and create a lock file. Review and commit the resulting file."
+}

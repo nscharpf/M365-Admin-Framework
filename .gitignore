@@ -1,0 +1,28 @@
+# Local configuration and secrets
+config/tenant.local.json
+config/environments/*.local.json
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+
+# PowerShell / test output
+*.clixml
+*.log
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Build output
+artifacts/
+out/
+release/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

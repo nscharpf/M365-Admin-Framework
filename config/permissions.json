@@ -1,0 +1,14 @@
+{
+  "_comment": "Illustrative permission catalogue only. Validate every permission against the exact Graph API operation before granting it.",
+  "M365.EntraID": {
+    "Read": [
+      "User.Read.All",
+      "Group.Read.All"
+    ]
+  },
+  "M365.Intune": {
+    "Read": [
+      "DeviceManagementManagedDevices.Read.All"
+    ]
+  }
+}
